@@ -1,6 +1,6 @@
 package com.fatec.cliente_backv2.controller;
 
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.fatec.cliente_backv2.model.Cliente;
 import com.fatec.cliente_backv2.model.ClienteDTO;
-import com.fatec.cliente_backv2.service.ClienteResponse;
+//import com.fatec.cliente_backv2.service.ClienteResponse;
 import com.fatec.cliente_backv2.service.IClienteService;
 
 @CrossOrigin("*") // desabilita o cors do spring security

@@ -84,4 +84,117 @@ class Req09CadastrarClienteTests {
 	    	clienteRepository.saveAndFlush(clienteDuplicado);
 	    });
 	}
+	@Test
+    void ct04_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o vendedor deixou o CPF nulo
+            setup();
+            cliente.setCpf(null);
+            // Quando - confirmo a operacao de cadastro
+            fail("deveria falhar cpf invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de CPF inválido E o cliente não é
+            // cadastrado
+            assertEquals("CPF invalido", e.getMessage());
+        }
+    }
+	@Test
+    void ct05_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o vendedor deixou o CPF branco
+            setup();
+            cliente.setCpf(" ");
+            // Quando - confirmo a operacao de cadastro
+            fail("deveria falhar cpf invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de CPF inválido E o cliente não é
+            // cadastrado
+            assertEquals("CPF invalido", e.getMessage());
+        }
+    }
+	@Test
+    void ct06_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o vendedor deixou o CPF branco
+            setup();
+            cliente.setCpf("11111111111");
+            // Quando - confirmo a operacao de cadastro
+            fail("deveria falhar cpf invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de CPF inválido E o cliente não é
+            // cadastrado
+            assertEquals("CPF invalido", e.getMessage());
+        }
+    }
+	@Test
+    void ct07_quando_dados_invalidos_retorna_erro() {
+       try {
+          // Dado - que o vendedor deixou o CPF branco
+          setup();
+          cliente.setCpf("1111111xxxx");
+          // Quando - confirmo a operacao de cadastro
+          fail("deveria falhar cpf invalido");
+       } catch (Exception e) {
+          // Entao - o sistema exibe uma mensagem de CPF inválido E o cliente não é
+          // cadastrado
+          assertEquals("CPF invalido", e.getMessage());
+       }
+    }
+	@Test
+    void ct08_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o nome está vazio.
+            setup();
+            cliente.setNome("");
+            // Quando - confirmo a operacao de cadastro
+            fail("Deveria falhar Nome invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de CPF inválido E o cliente não é
+            // cadastrado
+            assertEquals("O nome não deve estar em branco", e.getMessage());
+        }
+    }
+	@Test
+    void ct09_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o nome está em branco.
+            setup();
+            cliente.setNome(" ");
+            // Quando - confirmo a operacao de cadastro
+            fail("Deveria falhar Nome invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de nome em branco
+            assertEquals("O nome não deve estar em branco", e.getMessage());
+        }
+    }
+	@Test
+    void ct10_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o nome está .
+            setup();
+            cliente.setNome(null);
+            // Quando - confirmo a operacao de cadastro
+            fail("Deveria falhar Nome invalido");
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de nome em branco
+            assertEquals("O nome não deve estar em branco", e.getMessage());
+        }  
+    }
+	@Test
+    void ct11_quando_dados_invalidos_retorna_erro() {
+        try {
+            // Dado - que o nome está grande.
+            setup();
+            cliente.setNome("xxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxx");
+            // Quando - confirmo a operacao de cadastro
+            clienteRepository.save(cliente);
+            assertEquals(1, clienteRepository.count());
+        } catch (Exception e) {
+            // Entao - o sistema exibe uma mensagem de nome em branco
+            fail("Deveria falhar Nome invalido");
+        }  
+    }
+	
 }
+
+

@@ -44,14 +44,19 @@ public class Cliente {
 		return cpf;
 	}
 
-	public void setCpf(String cpf) {
-		if (validarCPF(cpf)) {
-			this.cpf = cpf;
-		} else {
-			throw new IllegalArgumentException("CPF invalido");
-		}
-
-	}
+public void setCpf(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            throw new IllegalArgumentException("CPF invalido");
+        } else {
+ 
+            if (validarCPF(cpf)) {
+                this.cpf = cpf;
+            } else {
+                throw new IllegalArgumentException("CPF invalido");
+            }
+ 
+        }
+  }
 	public String getEmail() {
 		return email;
 	}
